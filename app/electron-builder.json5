@@ -1,0 +1,48 @@
+// @see - https://www.electron.build/configuration/configuration
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.aiasset.manager",
+  "icon": "src/assets/ai/logo.ico",
+  "asar": true,
+  "asarUnpack": [
+    "**/node_modules/better-sqlite3-multiple-ciphers/**/*"
+  ],
+  "productName": "AI资产管理",
+  "directories": {
+    "output": "release/${version}"
+  },
+  "files": [
+    "dist",
+    "dist-electron"
+  ],
+  "win": {
+    "icon": "src/assets/ai/logo.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "zip",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "${productName}-Windows-${version}.${ext}",
+    "sign": null,
+    "signingHashAlgorithms": [],
+    "certificateFile": null
+  },
+  "nsis": {
+    "installerIcon": "src/assets/ai/logo.ico",
+    "uninstallerIcon": "src/assets/ai/logo.ico",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false
+  },
+  "publish": {
+    "provider": "github",
+    "owner": "bieanju",
+    "repo": "ape-aiasset-system"
+  }
+}

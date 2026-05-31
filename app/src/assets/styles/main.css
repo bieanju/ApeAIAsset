@@ -1,0 +1,156 @@
+@import './variables.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg)] text-[var(--color-text-primary)] font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .lucide, .lucide-icon, svg.lucide {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  ::selection {
+    @apply bg-[var(--color-primary-light)];
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-[var(--color-primary)] ring-offset-2 ring-offset-[var(--color-bg)];
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-tertiary);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .titlebar-drag {
+    -webkit-app-region: drag;
+  }
+
+  .titlebar-drag button,
+  .titlebar-drag input,
+  .titlebar-drag select {
+    -webkit-app-region: no-drag;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded-md
+      bg-[var(--color-primary)] text-white
+      hover:bg-[var(--color-primary-hover)]
+      active:bg-[var(--color-primary-active)] active:scale-[0.97]
+      focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed
+      transition-all duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded-md
+      border border-[var(--color-border)] bg-[var(--color-surface)]
+      text-[var(--color-text-primary)]
+      hover:bg-[var(--color-surface-raised)]
+      active:scale-[0.97]
+      focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed
+      transition-all duration-150;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center h-9 px-4 text-sm font-medium rounded-md
+      bg-[var(--color-error)] text-white
+      hover:bg-red-600
+      active:scale-[0.97]
+      focus-visible:ring-2 focus-visible:ring-[var(--color-error)] focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed
+      transition-all duration-150;
+  }
+
+  .btn-icon {
+    @apply inline-flex items-center justify-center h-9 w-9 rounded-md
+      text-[var(--color-icon)]
+      hover:text-[var(--color-icon-hover)]
+      hover:bg-[var(--color-surface)]
+      active:scale-[0.97]
+      focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed
+      transition-all duration-150;
+  }
+
+  .input-base {
+    @apply w-full h-9 px-3 text-sm rounded-md
+      border border-[var(--color-border)] bg-[var(--color-surface)]
+      text-[var(--color-text-primary)]
+      placeholder:text-[var(--color-text-tertiary)]
+      hover:border-[var(--color-text-tertiary)]
+      focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary-light)]
+      focus:outline-none
+      disabled:opacity-50 disabled:cursor-not-allowed
+      transition-all duration-150;
+  }
+
+  .card-base {
+    @apply rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]
+      shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:-translate-y-0.5 hover:border-[var(--color-primary-light)]
+      transition-all duration-200;
+  }
+
+  .dialog-overlay {
+    @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-[var(--z-overlay)] flex items-center justify-center;
+  }
+
+  .dialog-enter-active {
+    @apply transition-all duration-250 ease-out;
+  }
+  .dialog-enter-from {
+    @apply opacity-0 scale-95 translate-y-1;
+  }
+  .dialog-leave-active {
+    @apply transition-all duration-150 ease-in;
+  }
+  .dialog-leave-to {
+    @apply opacity-0 scale-95;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 200ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
